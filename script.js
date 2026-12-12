@@ -1,4 +1,4 @@
-const GITHUB_USERNAME = "frs240";
+const GITHUB_USERNAME = "salmanalfarisix";
 
 async function getGifDurationSeconds(gifUrl, fallbackSeconds = 3.0) {
     try {
@@ -238,6 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
+    renderProjectLinks();
     fetchGitHubRepos();
 });
 
@@ -272,4 +273,30 @@ async function fetchGitHubRepos() {
     } catch (error) {
         statusEl.textContent = "ERROR: GITHUB SERVER UNREACHABLE";
     }
+}
+
+// Tombol DEMO & CODE untuk card featured, diambil dari data-demo dan data-code.
+// Tombol hanya dibuat jika link-nya diisi, jadi CODE otomatis hilang jika data-code kosong.
+function renderProjectLinks() {
+    document.querySelectorAll(".project-card").forEach((card) => {
+        const container = card.querySelector(".card-links");
+        if (!container) return;
+
+        const demoUrl = (card.dataset.demo || "").trim();
+        const codeUrl = (card.dataset.code || "").trim();
+
+        const createLink = (href, label, variantClass) => {
+            const link = document.createElement("a");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = `btn-chunky btn-small ${variantClass}`;
+            link.textContent = label;
+            return link;
+        };
+
+        container.innerHTML = "";
+        if (demoUrl) container.appendChild(createLink(demoUrl, "DEMO", "btn-primary"));
+        if (codeUrl) container.appendChild(createLink(codeUrl, "CODE", "btn-dark"));
+    });
 }
