@@ -239,6 +239,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     renderProjectLinks();
+    setProjectThumbnails();
     fetchGitHubRepos();
 });
 
@@ -298,5 +299,36 @@ function renderProjectLinks() {
         container.innerHTML = "";
         if (demoUrl) container.appendChild(createLink(demoUrl, "DEMO", "btn-primary"));
         if (codeUrl) container.appendChild(createLink(codeUrl, "CODE", "btn-dark"));
+    });
+}
+
+// Thumbnail otomatis card featured: screenshot dari halaman data-demo lewat Microlink.
+// Jika data-thumb diisi, gambar manual itu yang dipakai. Jika tidak ada keduanya,
+// gambar fallback (data-fallback) yang tampil.
+const SNAPSHOT_API = "https://api.microlink.io/";
+
+function setProjectThumbnails() {
+    document.querySelectorAll(".project-card").forEach((card) => {
+        const img = card.querySelector("img[data-auto-shot]");
+        if (!img) return;
+
+        const manualThumb = (card.dataset.thumb || "").trim();
+        const demoUrl = (card.dataset.demo || "").trim();
+
+        if (manualThumb) {
+            img.src = manualThumb;
+        } else if (demoUrl) {
+            const params = new URLSearchParams({
+                url: demoUrl,
+                screenshot: "true",
+                embed: "screenshot.url",
+                "screenshot.type": "jpeg",
+                "viewport.width": "1280",
+                "viewport.height": "800"
+            });
+            img.src = `${SNAPSHOT_API}?${params.toString()}`;
+        } else if (img.dataset.fallback) {
+            img.src = img.dataset.fallback;
+        }
     });
 }
