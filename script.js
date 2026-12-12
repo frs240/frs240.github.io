@@ -303,8 +303,8 @@ function renderProjectLinks() {
 }
 
 // Thumbnail otomatis card featured: screenshot dari halaman data-demo lewat Microlink.
-// Jika data-thumb diisi, gambar manual itu yang dipakai. Jika tidak ada keduanya,
-// gambar fallback (data-fallback) yang tampil.
+// Jika data-thumb diisi, gambar manual itu yang dipakai.
+// Jika screenshot gagal dimuat, data-placeholder yang tampil dan penyebabnya dicatat di console.
 const SNAPSHOT_API = "https://api.microlink.io/";
 
 function setProjectThumbnails() {
@@ -312,23 +312,45 @@ function setProjectThumbnails() {
         const img = card.querySelector("img[data-auto-shot]");
         if (!img) return;
 
+        const placeholder = img.dataset.placeholder || "";
         const manualThumb = (card.dataset.thumb || "").trim();
         const demoUrl = (card.dataset.demo || "").trim();
 
+        const showPlaceholder = () => {
+            img.onerror = null; // hindari loop jika placeholder juga gagal
+            if (placeholder) img.src = placeholder;
+        };
+
         if (manualThumb) {
+            img.onerror = () => {
+                console.warn(`[thumbnail] Gambar manual gagal dimuat: ${manualThumb}`);
+                showPlaceholder();
+            };
             img.src = manualThumb;
-        } else if (demoUrl) {
-            const params = new URLSearchParams({
-                url: demoUrl,
-                screenshot: "true",
-                embed: "screenshot.url",
-                "screenshot.type": "jpeg",
-                "viewport.width": "1280",
-                "viewport.height": "800"
-            });
-            img.src = `${SNAPSHOT_API}?${params.toString()}`;
-        } else if (img.dataset.fallback) {
-            img.src = img.dataset.fallback;
+            return;
         }
+
+        if (!demoUrl) {
+            showPlaceholder();
+            return;
+        }
+
+        const params = new URLSearchParams({
+            url: demoUrl,
+            screenshot: "true",
+            embed: "screenshot.url",
+            "screenshot.type": "jpeg",
+            "viewport.width": "1280",
+            "viewport.height": "800"
+        });
+
+        img.onerror = () => {
+            console.warn(
+                `[thumbnail] Screenshot gagal untuk ${demoUrl}. ` +
+                `Cek apakah situs bisa diakses publik, atau batas harian Microlink (25/hari) sudah habis.`
+            );
+            showPlaceholder();
+        };
+        img.src = `${SNAPSHOT_API}?${params.toString()}`;
     });
 }
