@@ -1,0 +1,10 @@
+assets/
+.     ├── site-background.mp4
+.     ├── splash-character.gif
+.     ├── avatar.png
+.     ├── stage-1.png
+.     ├── stage-2.png
+.     ├── stage-3.png
+.     ├── cert-1.png
+.     ├── cert-2.png
+.     └── cert-3.png
