@@ -1,4 +1,4 @@
-const GITHUB_USERNAME = "salmanalfarisix";
+const GITHUB_USERNAME = "frs240";
 
 async function getGifDurationSeconds(gifUrl, fallbackSeconds = 3.0) {
     try {
