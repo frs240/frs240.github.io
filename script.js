@@ -195,18 +195,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     });
 
-    // Modal Lightbox Sertifikat
+    // Modal Lightbox Sertifikat (hanya gambar)
     const modal = document.getElementById("retro-modal");
     const modalImg = document.getElementById("modal-img");
     const modalClose = document.getElementById("modal-close");
 
-    const openCertModal = (primarySrc, fallbackSrc) => {
+    const openCertModal = (src) => {
         if (!modal || !modalImg) return;
         modalImg.onerror = () => {
             modalImg.onerror = null;
-            if (fallbackSrc) modalImg.src = fallbackSrc;
+            modalImg.src = "";
         };
-        modalImg.src = primarySrc;
+        modalImg.src = src;
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -217,11 +217,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        if (modalImg) {
+            modalImg.src = "";
+        }
     };
 
     document.querySelectorAll(".trophy-card").forEach((card) => {
         card.addEventListener("click", () => {
-            openCertModal(card.dataset.cert, card.dataset.fallback);
+            openCertModal(card.dataset.cert);
         });
     });
 

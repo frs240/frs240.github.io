@@ -196,7 +196,7 @@
                             <h3>SPACE ORIGIN</h3>
                             <p>Game2D berbasis web dengan berbagai fitur interaktif dan boss.</p>
                             <div class="tech-tags">
-                                <span>WEB</span>
+                                <span>REACT</span><span>TYPESCRIPT</span><span>WEB</span>
                             </div>
                             <div class="card-links"></div>
                         </div>
@@ -216,6 +216,21 @@
                             <div class="card-links"></div>
                         </div>
                     </article>
+
+                    <article class="arcade-card project-card" data-demo="https://academic-aggregator.vercel.app/" data-code="" data-thumb="">
+                        <div class="card-thumb">
+                            <img data-auto-shot data-placeholder="https://placehold.co/600x360/41a6f6/1a1c2c?text=ACADEMIC+AGGREGATOR" alt="Academic Aggregator">
+                            <span class="stage-tag">STAGE 1-4</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>ACADEMIC AGGREGATOR</h3>
+                            <p>Agregasi data akademik berbasis web untuk pencarian dan manajemen informasi pendidikan.</p>
+                            <div class="tech-tags">
+                                <span>WEB</span><span>PYTHON</span><span>FASTAPI</span>
+                            </div>
+                            <div class="card-links"></div>
+                        </div>
+                    </article>
                 </div>
             </div>
 
@@ -230,25 +245,48 @@
         <div class="container">
             <h2 class="section-title"><span>[03]</span> ACHIEVEMENTS</h2>
             <div class="trophy-grid">
-                <div class="trophy-card" data-cert="assets/cert-1.png" data-fallback="https://placehold.co/800x550/1a1c2c/ffcd75?text=GOOGLE+CLOUD+ARCADE">
+                <div class="trophy-card"
+                     data-cert="assets/achievement/2.png"
+                     data-href="assets/achievement/2.png"
+                     data-type="image"
+                     data-fallback="https://placehold.co/800x550/1a1c2c/ffcd75?text=GAME+JAM+GDG">
                     <div class="trophy-icon">🏆</div>
                     <div class="trophy-info">
-                        <h4>GOOGLE CLOUD ARCADE</h4>
-                        <p>FACILITATOR MILESTONE // 2026</p>
+                        <h4>GAME JAM — SPAWN POINT</h4>
+                        <p>GDG ON CAMPUS UNSRI // 2026</p>
                     </div>
                 </div>
-                <div class="trophy-card" data-cert="assets/cert-2.png" data-fallback="https://placehold.co/800x550/1a1c2c/38b764?text=IBM+X+HACKTIV8">
+                <div class="trophy-card"
+                     data-cert="assets/achievement/3.png"
+                     data-href="assets/achievement/3.png"
+                     data-type="image"
+                     data-fallback="https://placehold.co/800x550/1a1c2c/ffcd75?text=JUARAVIBECODING">
+                    <div class="trophy-icon">🏆</div>
+                    <div class="trophy-info">
+                        <h4>#JUARAVIBECODING</h4>
+                        <p>PARTICIPANT — MAY 2026</p>
+                    </div>
+                </div>
+                <div class="trophy-card"
+                     data-cert="assets/achievement/1.png"
+                     data-href="assets/achievement/1.png"
+                     data-type="image"
+                     data-fallback="https://placehold.co/800x550/1a1c2c/38b764?text=CODEFEST+001">
                     <div class="trophy-icon">🎖️</div>
                     <div class="trophy-info">
-                        <h4>IBM X HACKTIV8</h4>
-                        <p>STUDENT DEVELOPER INITIATIVE</p>
+                        <h4>CODEFEST 001</h4>
+                        <p>SENIOR COMPETITIVE PROGRAMMING // USU MEDAN</p>
                     </div>
                 </div>
-                <div class="trophy-card" data-cert="assets/cert-3.png" data-fallback="https://placehold.co/800x550/1a1c2c/41a6f6?text=EQUAL+BATCH+2">
+                <div class="trophy-card"
+                     data-cert="assets/achievement/4.png"
+                     data-href="assets/achievement/4.png"
+                     data-type="image"
+                     data-fallback="https://placehold.co/800x550/1a1c2c/41a6f6?text=WEB+DESIGN+2026">
                     <div class="trophy-icon">⭐</div>
                     <div class="trophy-info">
-                        <h4>EQUAL BATCH 2</h4>
-                        <p>ALUNJIVA INDONESIA // 2026</p>
+                        <h4>WEB DESIGN COMPETITION 2026</h4>
+                        <p>IDWEBHOST DIGITAL SYNERGY</p>
                     </div>
                 </div>
             </div>
@@ -272,10 +310,12 @@
     <div id="retro-modal" class="retro-modal" aria-hidden="true">
         <div class="modal-box" id="modal-box">
             <div class="modal-header">
-                <span>TROPHY INSPECTOR</span>
+                <span id="modal-title" class="modal-title">TROPHY INSPECTOR</span>
                 <button class="modal-close" id="modal-close">[X] CLOSE</button>
             </div>
-            <img id="modal-img" src="" alt="Certificate Preview">
+            <div class="modal-body" id="modal-body">
+                <img id="modal-img" src="" alt="Certificate Preview">
+            </div>
         </div>
     </div>
 
